@@ -7,7 +7,11 @@
   <meta name="description" content="Программа для автоматического переноса данных об узлах ДПК из ТИМ-моделей в МКЭ-комплексы без потерь.">
   <meta property="og:title" content="ТИМ-ДПК">
   <meta property="og:description" content="Перенос данных об узлах ДПК из САПР в расчётные программы без потерь!">
+  <meta property="og:site_name" content="ТИМ-ДПК">
   <meta property="og:image" content="https://ivanduryagin.github.io/tim-dpk.github.io/img/og-image.png">
+  <meta property="og:image:alt" content="ТИМ-ДПК — перенос данных об узлах ДПК из BIM в расчётные программы">
+  <meta property="og:image:width" content="959">
+  <meta property="og:image:height" content="787">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Canonical -->
@@ -31,7 +35,7 @@
     "name": "ТИМ-ДПК",
     "alternateName": "Перенос данных из BIM в расчётные программы",
     "url": "https://ivanduryagin.github.io/tim-dpk.github.io/",
-    "logo": "https://ivanduryagin.github.io/tim-dpk.github.io/img/favicon-180.png",
+    "logo": "https://ivanduryagin.github.io/tim-dpk.github.io/favicon.svg",
     "description": "Программа для автоматического переноса данных об узлах ДПК из ТИМ-моделей в МКЭ-комплексы без потерь.",
     "address": {
       "@type": "PostalAddress",
@@ -74,25 +78,41 @@
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "item": {
           "@type": "Person",
-          "name": "Лабудин Борис Васильевич",
-          "jobTitle": "Научный руководитель",
+          "name": "Дурягин Иван Александрович",
+          "jobTitle": "Руководитель проекта, инженер-программист",
           "affiliation": "САФУ им. М.В. Ломоносова"
       }},
       { "@type": "ListItem", "position": 2, "item": {
           "@type": "Person",
-          "name": "Попов Егор Вячеславович",
-          "jobTitle": "Научный консультант",
+          "name": "Лабудин Борис Васильевич",
+          "jobTitle": "Научный руководитель, д.т.н., член-корр. РААСН",
           "affiliation": "САФУ им. М.В. Ломоносова"
       }},
       { "@type": "ListItem", "position": 3, "item": {
           "@type": "Person",
-          "name": "Дурягин Иван Александрович",
-          "jobTitle": "Руководитель проекта, программист-разработчик"
+          "name": "Попов Егор Вячеславович",
+          "jobTitle": "Научный консультант, к.т.н., доцент",
+          "affiliation": "САФУ им. М.В. Ломоносова"
       }},
       { "@type": "ListItem", "position": 4, "item": {
           "@type": "Person",
+          "name": "Сопилов В.В.",
+          "jobTitle": "К.т.н., инженер-конструктор"
+      }},
+      { "@type": "ListItem", "position": 5, "item": {
+          "@type": "Person",
+          "name": "Самарханов К.Г.",
+          "jobTitle": "Техник-программист"
+      }},
+      { "@type": "ListItem", "position": 6, "item": {
+          "@type": "Person",
           "name": "Лялин Евгений Владимирович",
-          "jobTitle": "Инженер проекта"
+          "jobTitle": "Инженер-конструктор"
+      }},
+      { "@type": "ListItem", "position": 7, "item": {
+          "@type": "Person",
+          "name": "Кокина Д.И.",
+          "jobTitle": "Инженер-конструктор"
       }}
     ]
   }
@@ -152,18 +172,11 @@
   }
   </script>
 
-  <!-- Предзагрузка шрифтов (локально) -->
-  <link rel="preload" href="fonts/ubuntu.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/open-sans.woff2" as="font" type="font/woff2" crossorigin>
-
   <!-- Основной файл стилей -->
   <link rel="stylesheet" href="style.css">
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="img/favicon-180.png">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌳%3C/text%3E%3C/svg%3E">
+  <!-- Favicon (SVG, без отсутствующих png-размеров) -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
   <!-- Web component для интерактивной 3D-модели -->
   <script type="module"
@@ -175,7 +188,7 @@
 
 <header class="sticky-header">
   <div class="container header-container">
-    <a href="#" class="header-logo" aria-label="ТИМ-ДПК — на главную">ТИМ-ДПК</a>
+    <a href="#about" class="header-logo" aria-label="ТИМ-ДПК — на главную">ТИМ-ДПК</a>
 
     <button class="burger"
             id="burger"
@@ -211,7 +224,6 @@
       <div class="hero__bg" aria-hidden="true">
         <model-viewer
           src="models/dpk-node.glb"
-          poster="img/hero-model-poster.jpg"
           alt=""
           camera-controls
           camera-orbit="70deg 80deg auto"
@@ -284,37 +296,41 @@
 
           <div class="development-item">
             <div class="split-action">
-              <a href="#" class="split-action__btn">Скачать программу</a>
-              <button class="split-action__toggle" type="button" aria-label="Посмотреть скриншоты программы">
+              <a href="https://drive.google.com/file/d/1R6hCiU2k9ffxhqzb891UNKv6O6bY8ogO/view?usp=sharing"
+                 class="split-action__btn"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label="Скачать программу ТИМ-ДПК с Google Диска">Скачать программу</a>
+              <button class="split-action__toggle"
+                      id="interface-open"
+                      type="button"
+                      aria-haspopup="dialog"
+                      aria-controls="modal"
+                      aria-label="Открыть описание интерфейса программы ТИМ-ДПК">
                 <span>Интерфейс</span>
               </button>
             </div>
             <p class="development-desc">Приложение для автоматического переноса данных об узлах соединений из BIM-моделей в расчётные МКЭ-комплексы.</p>
+            <p class="development-note">Сборка для Windows скачивается с Google Диска (файл ~107 МБ).</p>
           </div>
 
         </div>
 
         <div class="developments__grid">
-          <div class="patent-card" data-model="">
-            <picture>
-              <source srcset="img/patent2.webp" type="image/webp">
-              <img src="img/patent2.jpeg" alt="Патент на полезную модель RU 229881"
-                   class="patent-card__image" width="600" height="840"
-                   loading="lazy" decoding="async">
-            </picture>
+          <div class="patent-card">
+            <img src="img/patent2.webp" alt="Патент на полезную модель RU 229881"
+                 class="patent-card__image" width="1214" height="1734"
+                 loading="lazy" decoding="async">
             <div class="patent-card__info">
               <h3 class="patent-card__title">Узловое комбинированное соединение деревокомпозитных конструкций</h3>
               <div class="patent-card__number">RU 229881 U1, 31.10.2024. Заявка № 2024114143 от 24.05.2024.</div>
               <p class="patent-card__desc">Попов Е.В., Лабудин Б.В., Столыпин Д.А., Чередниченко В.В., Починков М.В., Дурягин И.А.</p>
             </div>
           </div>
-          <div class="patent-card" data-model="">
-            <picture>
-              <source srcset="img/patent1.webp" type="image/webp">
-              <img src="img/patent1.jpeg" alt="Патент на полезную модель RU 229553"
-                   class="patent-card__image" width="600" height="840"
-                   loading="lazy" decoding="async">
-            </picture>
+          <div class="patent-card">
+            <img src="img/patent1.webp" alt="Патент на полезную модель RU 229553"
+                 class="patent-card__image" width="1214" height="1734"
+                 loading="lazy" decoding="async">
             <div class="patent-card__info">
               <h3 class="patent-card__title">Составной деревокомпозитный элемент на когтевых шайбах</h3>
               <div class="patent-card__number">RU 229553 U1, 11.10.2024. Заявка № 2024114142 от 24.05.2024.</div>
@@ -365,51 +381,66 @@
         <div class="team__grid">
           <div class="team-member">
             <div class="team-member__photo">
-              <picture>
-                <source srcset="img/team-labudin.webp" type="image/webp">
-                <img src="img/team-labudin.jpg" alt="Лабудин Борис Васильевич"
-                     width="600" height="600" loading="lazy" decoding="async">
-              </picture>
+              <img src="img/team-duryagin.webp" alt="Дурягин Иван Александрович"
+                   width="634" height="636" loading="lazy" decoding="async">
             </div>
-            <h3 class="team-member__name">Лабудин Борис Васильевич</h3>
+            <h3 class="team-member__name">Дурягин И.А.</h3>
+            <p class="team-member__role">Руководитель проекта, инженер-программист</p>
+            <p class="team-member__desc">аспирант кафедры «Строительных материалов, инженерных конструкций и архитектуры», САФУ им. М.В. Ломоносова</p>
+          </div>
+          <div class="team-member">
+            <div class="team-member__photo">
+              <img src="img/team-labudin.webp" alt="Лабудин Борис Васильевич"
+                   width="333" height="250" loading="lazy" decoding="async">
+            </div>
+            <h3 class="team-member__name">Лабудин Б.В.</h3>
             <p class="team-member__role">Научный руководитель</p>
             <p class="team-member__desc">доктор технических наук, профессор, член-корреспондент РААСН</p>
           </div>
           <div class="team-member">
             <div class="team-member__photo">
-              <picture>
-                <source srcset="img/team-popov.webp" type="image/webp">
-                <img src="img/team-popov.png" alt="Попов Егор Вячеславович"
-                     width="600" height="600" loading="lazy" decoding="async">
-              </picture>
+              <img src="img/team-popov.webp" alt="Попов Егор Вячеславович"
+                   width="413" height="392" loading="lazy" decoding="async">
             </div>
-            <h3 class="team-member__name">Попов Егор Вячеславович</h3>
+            <h3 class="team-member__name">Попов Е.В.</h3>
             <p class="team-member__role">Научный консультант</p>
             <p class="team-member__desc">кандидат технических наук, доцент кафедры «Строительных материалов, инженерных конструкций и архитектуры», САФУ им. М.В. Ломоносова</p>
           </div>
           <div class="team-member">
             <div class="team-member__photo">
-              <picture>
-                <source srcset="img/team-duryagin.webp" type="image/webp">
-                <img src="img/team-duryagin.png" alt="Дурягин Иван Александрович"
-                     width="600" height="600" loading="lazy" decoding="async">
-              </picture>
+              <img src="img/team-sopilov.webp" alt="Сопилов В.В."
+                   width="1707" height="2560" loading="lazy" decoding="async">
             </div>
-            <h3 class="team-member__name">Дурягин Иван Александрович</h3>
-            <p class="team-member__role">Руководитель проекта, программист-разработчик</p>
-            <p class="team-member__desc">аспирант кафедры «Строительных материалов, инженерных конструкций и архитектуры», САФУ им. М.В. Ломоносова</p>
+            <h3 class="team-member__name">Сопилов В.В.</h3>
+            <p class="team-member__role">К.т.н., инженер-конструктор</p>
+            <p class="team-member__desc">кандидат технических наук, инженер-конструктор</p>
           </div>
           <div class="team-member">
             <div class="team-member__photo">
-              <picture>
-                <source srcset="img/team-lyalin.webp" type="image/webp">
-                <img src="img/team-lyalin.png" alt="Лялин Евгений Владимирович"
-                     width="600" height="600" loading="lazy" decoding="async">
-              </picture>
+              <img src="img/team-samarhanov.webp" alt="Самарханов К.Г."
+                   width="955" height="1280" loading="lazy" decoding="async">
             </div>
-            <h3 class="team-member__name">Лялин Евгений Владимирович</h3>
-            <p class="team-member__role">Инженер проекта</p>
-            <p class="team-member__desc">инженер-конструктор</p>
+            <h3 class="team-member__name">Самарханов К.Г.</h3>
+            <p class="team-member__role">Техник-программист</p>
+            <p class="team-member__desc">участник команды проекта ТИМ-ДПК</p>
+          </div>
+          <div class="team-member">
+            <div class="team-member__photo">
+              <img src="img/team-lyalin.webp" alt="Лялин Евгений Владимирович"
+                   width="461" height="643" loading="lazy" decoding="async">
+            </div>
+            <h3 class="team-member__name">Лялин Е.В.</h3>
+            <p class="team-member__role">Инженер-конструктор</p>
+            <p class="team-member__desc">участник команды проекта ТИМ-ДПК</p>
+          </div>
+          <div class="team-member">
+            <div class="team-member__photo">
+              <img src="img/team-kokina.webp" alt="Кокина Д.И."
+                   width="320" height="427" loading="lazy" decoding="async">
+            </div>
+            <h3 class="team-member__name">Кокина Д.И.</h3>
+            <p class="team-member__role">Инженер-конструктор</p>
+            <p class="team-member__desc">участник команды проекта ТИМ-ДПК</p>
           </div>
         </div>
       </div>
@@ -421,72 +452,54 @@
         <h2 class="section-title">Партнёры проекта</h2>
         <div class="partners__grid">
           <div class="partner-card">
-            <picture>
-              <source srcset="img/letter1.webp" type="image/webp">
-              <img src="img/letter1.jpg" alt="Письмо о заинтересованности"
-                   class="partner-card__image" width="600" height="840"
-                   loading="lazy" decoding="async">
-            </picture>
+            <img src="img/letter1.webp" alt="Письмо о заинтересованности ООО «ГражданПроект»"
+                 class="partner-card__image" width="2481" height="3509"
+                 loading="lazy" decoding="async">
             <div class="partner-card__info">
               <h3 class="partner-card__title">ООО «ГражданПроект»</h3>
               <p class="partner-card__type">Проектная организация (г. Архангельск)</p>
             </div>
           </div>
           <div class="partner-card">
-            <picture>
-              <source srcset="img/letter2.webp" type="image/webp">
-              <img src="img/letter2.jpg" alt="Письмо о заинтересованности"
-                   class="partner-card__image" width="600" height="840"
-                   loading="lazy" decoding="async">
-            </picture>
+            <img src="img/letter2.webp" alt="Письмо о заинтересованности ООО «Инженерно-технические решения и снабжение»"
+                 class="partner-card__image" width="2481" height="3509"
+                 loading="lazy" decoding="async">
             <div class="partner-card__info">
               <h3 class="partner-card__title">ООО «Инженерно-технические решения и снабжение»</h3>
               <p class="partner-card__type">Проектная организация (г. Северодвинск, Архангельской обл.)</p>
             </div>
           </div>
           <div class="partner-card">
-            <picture>
-              <source srcset="img/letter3.webp" type="image/webp">
-              <img src="img/letter3.jpg" alt="Письмо о заинтересованности"
-                   class="partner-card__image" width="600" height="840"
-                   loading="lazy" decoding="async">
-            </picture>
+            <img src="img/letter3.webp" alt="Письмо о заинтересованности ООО «Обследование и экспертиза зданий и сооружений»"
+                 class="partner-card__image" width="3734" height="5212"
+                 loading="lazy" decoding="async">
             <div class="partner-card__info">
               <h3 class="partner-card__title">ООО «Обследование и экспертиза зданий и сооружений»</h3>
               <p class="partner-card__type">Экспертная организация (г. Архангельск)</p>
             </div>
           </div>
           <div class="partner-card">
-            <picture>
-              <source srcset="img/letter4.webp" type="image/webp">
-              <img src="img/letter4.jpg" alt="Письмо о заинтересованности"
-                   class="partner-card__image" width="600" height="840"
-                   loading="lazy" decoding="async">
-            </picture>
+            <img src="img/letter4.webp" alt="Письмо о заинтересованности ООО «СтройГрадСервис»"
+                 class="partner-card__image" width="2481" height="3509"
+                 loading="lazy" decoding="async">
             <div class="partner-card__info">
               <h3 class="partner-card__title">ООО «СтройГрадСервис»</h3>
               <p class="partner-card__type">Проектная организация (г. Россошь, Воронежской обл.)</p>
             </div>
           </div>
           <div class="partner-card">
-            <picture>
-              <source srcset="img/letter5.webp" type="image/webp">
-              <img src="img/letter5.jpg" alt="Письмо о заинтересованности"
-                   class="partner-card__image" width="600" height="840"
-                   loading="lazy" decoding="async">
-            </picture>
+            <img src="img/letter5.webp" alt="Письмо о заинтересованности ГАУ «Штаб молодёжных трудовых отрядов Архангельской области»"
+                 class="partner-card__image" width="2550" height="3509"
+                 loading="lazy" decoding="async">
             <div class="partner-card__info">
               <h3 class="partner-card__title">ГАУ «Штаб молодёжных трудовых отрядов Архангельской области»</h3>
               <p class="partner-card__type">Государственное автономное учреждение (г. Архангельск)</p>
             </div>
           </div>
           <div class="partner-card">
-            <picture>
-              <source srcset="img/letter6.webp" type="image/webp">
-              <img src="img/letter6.jpg" alt="Письмо о заинтересованности"
-                   class="partner-card__image" width="600" height="840"
-                   loading="lazy" decoding="async">
-            </picture>
+            <img src="img/letter6.webp" alt="Письмо о заинтересованности ИП Яковлева Елена Васильевна"
+                 class="partner-card__image" width="2480" height="3508"
+                 loading="lazy" decoding="async">
             <div class="partner-card__info">
               <h3 class="partner-card__title">ИП Яковлева Елена Васильевна</h3>
               <p class="partner-card__type">Индивидуальный предприниматель в сфере проектирования (г. Архангельск)</p>
@@ -557,8 +570,7 @@
   </form>
 
   <div class="modal-media">
-    <img id="modal-img" class="modal-img" src="" alt="">
-
+    <!-- <img id="modal-img"> создаётся из JS: до открытия модалки показывать нечего -->
     <div id="modal-model-wrap" class="modal-model-wrap" hidden>
       <model-viewer id="modal-model" class="modal-model"
                     camera-controls
@@ -576,6 +588,14 @@
   </div>
 
   <div id="modal-text" class="modal-text"></div>
+
+  <!-- Галерея скриншотов (используется кнопкой «Интерфейс») -->
+  <div id="modal-gallery"
+       class="gallery-container"
+       role="group"
+       tabindex="0"
+       aria-label="Скриншоты интерфейса программы ТИМ-ДПК"
+       hidden></div>
 </dialog>
 
 <script>
@@ -584,19 +604,118 @@
 
   /* ============ 1. Модальное окно (нативный <dialog>) ============ */
   const modal        = document.getElementById('modal');
-  const modalImg     = document.getElementById('modal-img');
+  const modalImg     = document.createElement('img');
   const modalText    = document.getElementById('modal-text');
+  const modalGallery = document.getElementById('modal-gallery');
   const modalModel   = document.getElementById('modal-model');
   const modelWrap    = document.getElementById('modal-model-wrap');
 
-  function openModal({ imgSrc, modelSrc, title, extraText }) {
-    if (modelSrc) {
+  /* Картинка модалки создаётся из JS и по умолчанию скрыта */
+  modalImg.id = 'modal-img';
+  modalImg.className = 'modal-img';
+  modalImg.alt = '';
+  modalImg.hidden = true;
+  modal.querySelector('.modal-media').prepend(modalImg);
+
+  let lastFocused = null;
+
+  /* Скриншоты интерфейса программы (подписи соответствуют содержимому кадров) */
+  const INTERFACE_GALLERY = [
+    {
+      src: 'img/interface1.webp',
+      width: 3839,
+      height: 1956,
+      alt: 'Программа ТИМ-ДПК: структура IFC-модели, 3D-вид узла и свойства выбранного элемента',
+      caption: 'Просмотр IFC-модели',
+      description: 'Открытие IFC-файла, дерево структуры модели, габариты и IFC-свойства выбранного элемента.',
+    },
+    {
+      src: 'img/interface2.webp',
+      width: 3839,
+      height: 1947,
+      alt: 'Программа ТИМ-ДПК: сечение узла, выноска и ортогональная проекция',
+      caption: 'Сечения и выноски',
+      description: 'Измерения, построение сечений и подготовка выносок для расчётной схемы узла.',
+    },
+    {
+      src: 'img/interface3.webp',
+      width: 3839,
+      height: 1947,
+      alt: 'Диалог «Данные для штампа» в программе ТИМ-ДПК',
+      caption: 'Данные для штампа',
+      description: 'Наименование, обозначение, организация, разработчик, масштаб и количество листов перед экспортом.',
+    },
+    {
+      src: 'img/interface4.webp',
+      width: 1956,
+      height: 1384,
+      alt: 'Лист с выноской и заполненным штампом, экспортированный из программы ТИМ-ДПК',
+      caption: 'Экспорт в PDF и SVG',
+      description: 'Готовый чертёж с выноской и штампом — результат экспорта вида из программы.',
+    },
+  ];
+
+  /* Разметка галереи скриншотов */
+  function buildGallery(items) {
+    return items.map(item => `
+      <figure class="gallery-item">
+        <img src="${item.src}"
+             alt="${item.alt}"
+             width="${item.width}"
+             height="${item.height}"
+             loading="lazy"
+             decoding="async">
+        <figcaption class="gallery-caption">
+          <h4>${item.caption}</h4>
+          <p>${item.description}</p>
+        </figcaption>
+      </figure>`).join('');
+  }
+
+  /*
+   * openModal({ imgSrc, modelSrc, title, extraText })
+   *   — прежнее поведение: фото или 3D-модель;
+   * openModal({ title, description, features, gallery })
+   *   — новый режим: описание интерфейса и галерея скриншотов.
+   */
+  function openModal({ imgSrc, modelSrc, title, extraText, description, features, gallery } = {}) {
+    const hasGallery = Array.isArray(gallery) && gallery.length > 0;
+    lastFocused = document.activeElement;
+
+    /* Классы режима галереи и её содержимое */
+    modal.classList.toggle('gallery-modal', hasGallery);
+    modalText.classList.toggle('gallery-header', hasGallery);
+    modalGallery.hidden = !hasGallery;
+    modalGallery.innerHTML = hasGallery ? buildGallery(gallery) : '';
+
+    if (hasGallery) {
+      modalImg.hidden = true;
+      modalImg.removeAttribute('src');
+      modelWrap.hidden = true;
+      modalModel.removeAttribute('src');
+
+      const featuresHtml = Array.isArray(features) && features.length
+        ? `<ul class="gallery-features">${features.map(item => `<li>${item}</li>`).join('')}</ul>`
+        : '';
+
+      modalText.hidden = false;
+      modalText.innerHTML =
+        `<h3 id="modal-title" class="modal__title">${title}</h3>` +
+        (description ? `<p class="gallery-description">${description}</p>` : '') +
+        featuresHtml;
+
+      modal.setAttribute('aria-labelledby', 'modal-title');
+      modal.removeAttribute('aria-label');
+    } else if (modelSrc) {
       modalImg.hidden = true;
       modalImg.removeAttribute('src');
       modelWrap.hidden = false;
       modalModel.setAttribute('src', modelSrc);
       modalText.hidden = true;
       modalText.innerHTML = '';
+      /* В режиме 3D заголовка в разметке нет — задаём доступное имя напрямую */
+      modal.setAttribute('aria-label', title);
+      modal.removeAttribute('aria-labelledby');
     } else {
       modelWrap.hidden = true;
       modalModel.removeAttribute('src');
@@ -606,18 +725,53 @@
       modalText.hidden = false;
       modalText.innerHTML =
         `<h3 id="modal-title" class="modal__title">${title}</h3><p>${extraText}</p>`;
+      modal.setAttribute('aria-labelledby', 'modal-title');
+      modal.removeAttribute('aria-label');
     }
+
     modal.showModal();
     document.body.style.overflow = 'hidden';
+
+    /* Галерея всегда открывается с первого кадра (сброс — после showModal,
+       т.к. в скрытом состоянии прокрутку менять нельзя) */
+    if (hasGallery) {
+      modalGallery.style.scrollBehavior = 'auto';
+      modalGallery.scrollLeft = 0;
+      modalGallery.scrollTop = 0;
+      modalGallery.style.scrollBehavior = '';
+    }
+
+    /* Фокус — внутрь модалки, на кнопку закрытия */
+    const closeBtn = modal.querySelector('.modal-close');
+    if (closeBtn) closeBtn.focus();
   }
 
   modal.addEventListener('close', () => {
     document.body.style.overflow = '';
+    modal.classList.remove('gallery-modal');
+    modalText.classList.remove('gallery-header');
     modalImg.removeAttribute('src');
-    modalImg.hidden = false;
+    modalImg.hidden = true;
+    modalImg.alt = '';
     modelWrap.hidden = true;
     modalModel.removeAttribute('src');
+    /* Сбрасываем прокрутку галереи, пока содержимое ещё в разметке:
+       иначе браузер запоминает позицию и открывает модалку не с первого кадра */
+    modalGallery.style.scrollBehavior = 'auto';
+    modalGallery.scrollLeft = 0;
+    modalGallery.innerHTML = '';
+    modalGallery.hidden = true;
+    modalGallery.style.scrollBehavior = '';
     modalText.hidden = false;
+    modalText.innerHTML = '';
+    modal.setAttribute('aria-labelledby', 'modal-title');
+    modal.removeAttribute('aria-label');
+
+    /* Возврат фокуса на элемент, открывший модалку */
+    if (lastFocused && typeof lastFocused.focus === 'function') {
+      lastFocused.focus();
+    }
+    lastFocused = null;
   });
 
   modal.addEventListener('click', (e) => {
@@ -641,13 +795,19 @@
     });
   }
 
+  /* Безопасное чтение текста карточки (если элемента нет — пустая строка) */
+  function getCardText(card, selector) {
+    const el = card.querySelector(selector);
+    return el ? el.textContent.trim() : '';
+  }
+
   document.querySelectorAll('.team-member').forEach(card => {
     makeInteractive(card, () => {
       const imgEl = card.querySelector('.team-member__photo img');
       openModal({
         imgSrc: imgEl.currentSrc || imgEl.src,
-        title:  card.querySelector('.team-member__name').innerText,
-        extraText: card.querySelector('.team-member__desc').innerText,
+        title:  getCardText(card, '.team-member__name'),
+        extraText: getCardText(card, '.team-member__desc'),
       });
     });
   });
@@ -657,8 +817,8 @@
       const imgEl = card.querySelector('.partner-card__image');
       openModal({
         imgSrc: imgEl.currentSrc || imgEl.src,
-        title:  card.querySelector('.partner-card__title').innerText,
-        extraText: card.querySelector('.partner-card__type').innerText,
+        title:  getCardText(card, '.partner-card__title'),
+        extraText: getCardText(card, '.partner-card__type'),
       });
     });
   });
@@ -668,9 +828,9 @@
       const imgEl  = card.querySelector('.patent-card__image');
       const img    = imgEl.currentSrc || imgEl.src;
       const model  = card.dataset.model || '';
-      const title  = card.querySelector('.patent-card__title').innerText;
-      const number = card.querySelector('.patent-card__number').innerText;
-      const desc   = card.querySelector('.patent-card__desc').innerText;
+      const title  = getCardText(card, '.patent-card__title');
+      const number = getCardText(card, '.patent-card__number');
+      const desc   = getCardText(card, '.patent-card__desc');
 
       openModal({
         imgSrc: img,
@@ -681,7 +841,27 @@
     });
   });
 
-  /* ============ 3. Бургер-меню ============ */
+  /* ============ 3. Кнопка «Интерфейс»: описание программы и галерея ============ */
+  const interfaceBtn = document.getElementById('interface-open');
+
+  if (interfaceBtn) {
+    interfaceBtn.addEventListener('click', () => {
+      openModal({
+        title: 'Интерфейс программы ТИМ-ДПК',
+        description: 'Программа объединяет просмотр IFC-модели, подготовку данных об узлах и экспорт результатов в расчётные программы.',
+        features: [
+          'выбор и загрузка IFC-файла из Archicad или Revit;',
+          'настройка параметров обработки узлов соединений;',
+          'запуск классификации узлов и отслеживание прогресса;',
+          'журнал логирования выполненных операций;',
+          'формирование JSON-схемы и скрипта для SCAD.',
+        ],
+        gallery: INTERFACE_GALLERY,
+      });
+    });
+  }
+
+  /* ============ 4. Бургер-меню ============ */
   const burger = document.getElementById('burger');
   const nav    = document.getElementById('primary-nav');
 
@@ -867,18 +1047,6 @@
   updateProgress();
 })();
 </script>
-
-<!-- Yandex.Metrika counter — замените XXXXXXXX на номер своего счётчика ТИМ-ДПК -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=XXXXXXXX', 'ym');
-    ym(XXXXXXXX, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/XXXXXXXX" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">

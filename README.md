@@ -1,28 +1,96 @@
-# tim-dpk.github.io
-project/
-├── index.html
-├── style.css
-└── img/
-    ├── favicon-16.png
-    ├── favicon-32.png
-    ├── step1.png
-    ├── step2.png
-    ├── step3.png
-    ├── step4.png
-    ├── step5.png
-    ├── step6.png
-    ├── team-labudin.jpg
-    ├── team-popov.png
-    ├── team-duryagin.png
-    ├── icon-address.png
-    ├── icon-clock.png
-    ├── icon-map.png
-    ├── icon-contacts.png
-    ├── letter1.png
-    ├── letter2.png
-    ├── letter3.png
-    ├── letter4.png
-    ├── letter5.png
-    ├── letter6.png
-    ├── patent1.jpeg
-    └── patent2.jpeg
+# ТИМ-ДПК — лендинг проекта
+
+Одностраничный статический сайт проекта **ТИМ-ДПК**: программа автоматического переноса данных об узлах
+деревокомпозитных конструкций (ДПК) из BIM-моделей (Archicad / Revit, формат IFC) в расчётные
+МКЭ-комплексы (SCAD) без потерь.
+
+* Сайт: <https://ivanduryagin.github.io/tim-dpk.github.io/>
+* GitHub: <https://github.com/IvanDuryagin/dpk-tim>
+
+## Что на странице
+
+| № | Секция | Якорь | Содержание |
+|---|--------|-------|------------|
+| 1 | Шапка | — | логотип, навигация, переключатель темы, бургер-меню (< 901 px) |
+| 2 | Hero | `#hero` | заголовок, подзаголовок, 3D-вьюер `model-viewer` (`models/dpk-node.glb`) |
+| 3 | Tech | `#tech` | ключевые показатели проекта |
+| 4 | CTA / библиотека | — | блок «Смотреть» с выпадающим списком материалов |
+| 5 | Team | `#team` | 7 участников команды с фотографиями |
+| 6 | Partners | — | 6 благодарственных писем (webp) |
+| 7 | Developments | `#developments` | патенты RU 229881 и RU 241222, кнопка скачивания сборки и кнопка «Интерфейс» |
+| 8 | Contacts | `#contacts` | адрес, телефон, e-mail, режим работы |
+| 9 | Map | — | виджет 2ГИС |
+| 10 | Footer | — | навигация и копирайт |
+| 11 | Модальное окно | `dialog#modal` | фото участников/партнёров, патенты, 3D-модель, галерея скриншотов интерфейса |
+
+Кнопка **«Интерфейс»** в разделе публикаций открывает модальное окно с описанием возможностей программы
+и горизонтальной галереей из четырёх скриншотов (`img/interface1.webp` … `img/interface4.webp`).
+Кнопка **«Скачать программу»** ведёт на сборку в Google Диске (~107 МБ) — `.exe` в репозитории не хранится.
+
+## Структура
+
+```
+tim-dpk.github.io/
+├── index.html                     разметка + JSON-LD (Organization, SoftwareApplication, ItemList)
+├── style.css                      стили: BEM, CSS-переменные, container queries, тёмная тема
+├── favicon.svg                    иконка сайта (SVG, без растровых дублей)
+├── robots.txt                     Allow: / + ссылка на sitemap
+├── sitemap.xml                    единственный URL сайта
+├── PROJECT-BRIEF.md               описание проекта и требований
+├── .gitignore                     сборки .exe/.zip, системный и редакторский мусор
+├── img/
+│   ├── og-image.png               превью для Open Graph (959×787)
+│   ├── interface1..4.webp         скриншоты интерфейса программы
+│   ├── patent1.webp, patent2.webp патенты
+│   ├── letter1..6.webp            благодарственные письма
+│   └── team-*.webp                фотографии участников (7 шт.)
+└── models/
+    └── dpk-node.glb               3D-модель узла для `<model-viewer>`
+```
+
+## Технологии
+
+* Чистые HTML/CSS/JS без сборки и зависимостей.
+* Нативный `<dialog>` для модальных окон (Esc, фокус-трап, `::backdrop`), возврат фокуса на кнопку-триггер.
+* `@google/model-viewer` (подключается с CDN) и `<model-viewer>` с `loading="lazy"`.
+* CSS: переменные, `clamp()`, container queries, `prefers-reduced-motion`, тема `light`/`dark` с сохранением в `localStorage`.
+* Изображения — только `webp` (+ `png` для OG-превью), у всех `img` заданы `width`/`height`, `loading` и `decoding`,
+  поэтому нет сдвигов вёрстки (CLS).
+* Веб-шрифты не подключаются: используется системный стек (`system-ui`, `Segoe UI`, `Roboto`), чтобы не было
+  лишних запросов и 404.
+
+## Локальный запуск
+
+Достаточно открыть `index.html` в браузере. Для корректной работы `<model-viewer>` (GLB по относительному пути)
+и виджета 2ГИС удобнее поднять локальный сервер:
+
+```bash
+python -m http.server 8000
+# затем http://localhost:8000/
+```
+
+или
+
+```bash
+npx serve .
+```
+
+## Публикация
+
+Сайт — GitHub Pages из ветки `main` (корень репозитория):
+
+```bash
+git add .
+git commit -m "feat: ..."
+git push origin main
+```
+
+Изменения публикуются автоматически в течение 1–2 минут.
+
+## Контакты
+
+* Адрес: г. Архангельск, наб. Северной Двины, 22, ауд. 2418
+* Телефон: [+7 952 250-70-69](tel:+79522507069)
+* E-mail: <duryagin1995@yandex.ru>
+* Руководитель проекта: Дурягин Иван Валерьевич
+

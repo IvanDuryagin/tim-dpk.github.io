@@ -1,0 +1,16 @@
+# Сборки программы — распространяются через Google Диск, а не через репозиторий
+programm/
+*.exe
+*.zip
+*.rar
+*.7z
+
+# Системный мусор
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Редакторы
+.vscode/
+.idea/
+*.log
