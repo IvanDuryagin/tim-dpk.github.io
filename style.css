@@ -38,6 +38,14 @@
 
 html {
   scroll-behavior: smooth;
+  /* Отступ при переходе по якорям — чтобы заголовок не прятался под закреплённой шапкой */
+  scroll-padding-top: 96px;
+}
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 76px;
+  }
 }
 
 body {
