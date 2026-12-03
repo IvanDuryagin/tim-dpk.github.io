@@ -296,7 +296,7 @@
 
           <div class="development-item">
             <div class="split-action">
-              <a href="https://drive.google.com/file/d/1R6hCiU2k9ffxhqzb891UNKv6O6bY8ogO/view?usp=sharing"
+              <a href="https://drive.google.com/file/d/1LiGLmr_Joomq0cUuRynLYSCaiOiOzk4c/view?usp=drive_link"
                  class="split-action__btn"
                  target="_blank"
                  rel="noopener noreferrer"
@@ -310,7 +310,7 @@
                 <span>Интерфейс</span>
               </button>
             </div>
-            <p class="development-desc">Приложение для автоматического переноса данных об узлах соединений из BIM-моделей в расчётные МКЭ-комплексы.</p>
+            <p class="development-desc">Приложение для просмотра BIM-моделей в формате ".ifc".</p>
             <p class="development-note">Сборка для Windows скачивается с Google Диска (файл ~107 МБ).</p>
           </div>
 
@@ -848,13 +848,12 @@
     interfaceBtn.addEventListener('click', () => {
       openModal({
         title: 'Интерфейс программы ТИМ-ДПК',
-        description: 'Программа объединяет просмотр IFC-модели, подготовку данных об узлах и экспорт результатов в расчётные программы.',
+        description: 'Программа объединяет просмотр IFC-модели, выпуск проектной документации.',
         features: [
           'выбор и загрузка IFC-файла из Archicad или Revit;',
-          'настройка параметров обработки узлов соединений;',
-          'запуск классификации узлов и отслеживание прогресса;',
-          'журнал логирования выполненных операций;',
-          'формирование JSON-схемы и скрипта для SCAD.',
+          'создание аннотативных надписей и размеров;',
+          'создание сечений;',
+          'экспорт листов ".pdf" с элементами оформления чертежа;',
         ],
         gallery: INTERFACE_GALLERY,
       });
