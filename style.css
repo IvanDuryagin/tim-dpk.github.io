@@ -247,28 +247,46 @@ picture {
   margin-right: auto;
 }
 
+/* ===== Кнопка темы ===== */
 .theme-toggle {
-  min-width: 160px;
-  text-align: center;
-  white-space: nowrap;
-  background: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: none;
-  border-radius: 100px;
-  padding: 8px 20px;
-  font-family: var(--font-title);
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.2s;
+  border-radius: 50%;
+  background: var(--color-primary);
   color: var(--color-dark);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition),
+              opacity var(--transition), transform var(--transition);
 }
 .theme-toggle:hover {
   opacity: 0.85;
   transform: scale(0.97);
 }
-@media (max-width: 768px) {
-  .theme-toggle {
-    margin-top: 8px;
-  }
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Иконки: в светлой теме виден месяц, в тёмной — солнце */
+.theme-toggle__icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+.theme-toggle__icon--sun {
+  display: none;
+}
+.dark-mode .theme-toggle__icon--moon {
+  display: none;
+}
+.dark-mode .theme-toggle__icon--sun {
+  display: block;
 }
 
 /* ===== Секции ===== */
@@ -459,6 +477,7 @@ section {
   padding: 100px 0;
 }
 
+/* Мобильные и планшеты: горизонтальная лента карточек со снап-прокруткой */
 .team__grid {
   display: flex;
   gap: 30px;
@@ -500,15 +519,37 @@ section {
   }
 }
 
-/* На широких экранах вся команда видна сразу, без горизонтальной прокрутки */
-@media (min-width: 1100px) {
+/* Десктоп (от 901 px — тот же порог, что и у переключения навигации):
+   вместо ленты — сетка, горизонтальной прокрутки нет.
+   901–1099 px — 3 колонки, от 1100 px — 4 колонки. */
+@media (min-width: 901px) {
   .team__grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 30px;
     overflow: visible;
-    scroll-snap-type: none;
     padding: 8px 0 0;
+    scroll-snap-type: none;
+    scroll-padding-left: 0;
+    scrollbar-width: none;             /* прокрутки нет — скроллбар не нужен */
+  }
+  /* В сетке flex-свойства карточек не участвуют — сбрасываем их явно,
+     а min-width: 0 не даёт длинным подписям распирать колонки */
+  .team-member {
+    flex: none;
+    min-width: 0;
+    scroll-snap-align: none;
+  }
+  /* Скрываем полосу прокрутки в WebKit/Blink */
+  .team__grid::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Широкий десктоп: вся команда в 4 колонки */
+@media (min-width: 1100px) {
+  .team__grid {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 

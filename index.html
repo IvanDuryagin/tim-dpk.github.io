@@ -212,8 +212,33 @@
       <button id="theme-toggle"
               class="theme-toggle"
               type="button"
-              aria-label="Переключить тему"
-              aria-pressed="false">Тёмная тема</button>
+              aria-label="Включить тёмную тему"
+              aria-pressed="false">
+        <!-- В светлой теме — месяц (переход в тёмную), в тёмной — солнце -->
+        <svg class="theme-toggle__icon theme-toggle__icon--moon"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true"
+             focusable="false">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+        </svg>
+        <svg class="theme-toggle__icon theme-toggle__icon--sun"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true"
+             focusable="false">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+      </button>
     </div>
   </div>
 </header>
@@ -912,36 +937,42 @@
     });
   </script>
 
+<!-- Переключение темы: класс dark-mode на <html> + выбор в localStorage['theme'] -->
 <script>
 (function() {
+  const THEME_STORAGE_KEY = 'theme';
   const toggleBtn   = document.getElementById('theme-toggle');
   const htmlElement = document.documentElement;
 
+  // Доступные подписи кнопки для каждого состояния темы
+  const TOGGLE_LABELS = {
+    dark:  { pressed: 'true',  label: 'Включить светлую тему' },
+    light: { pressed: 'false', label: 'Включить тёмную тему' },
+  };
+
+  // 1. Получение темы: сохранённый выбор → системная тема
   function getPreferredTheme() {
-    const saved = localStorage.getItem('theme');
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
     if (saved === 'dark' || saved === 'light') return saved;
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 
-  function applyTheme(theme) {
-    if (theme === 'dark') {
-      htmlElement.classList.add('dark-mode');
-      if (toggleBtn) {
-        toggleBtn.textContent = 'Светлая тема';
-        toggleBtn.setAttribute('aria-pressed', 'true');
-        toggleBtn.setAttribute('aria-label', 'Включить светлую тему');
-      }
-    } else {
-      htmlElement.classList.remove('dark-mode');
-      if (toggleBtn) {
-        toggleBtn.textContent = 'Тёмная тема';
-        toggleBtn.setAttribute('aria-pressed', 'false');
-        toggleBtn.setAttribute('aria-label', 'Включить тёмную тему');
-      }
-    }
-    localStorage.setItem('theme', theme);
+  // 2. Обновление доступности кнопки (иконка переключается через CSS)
+  function updateToggleButton(theme) {
+    if (!toggleBtn) return;
+    const { pressed, label } = TOGGLE_LABELS[theme] || TOGGLE_LABELS.light;
+    toggleBtn.setAttribute('aria-pressed', pressed);
+    toggleBtn.setAttribute('aria-label', label);
   }
 
+  // 3. Применение темы без анимации
+  function applyTheme(theme) {
+    htmlElement.classList.toggle('dark-mode', theme === 'dark');
+    updateToggleButton(theme);
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  }
+
+  // 4. Применение с плавным переходом (для клика)
   function setTheme(theme) {
     if (document.startViewTransition && document.visibilityState === 'visible') {
       document.startViewTransition(() => applyTheme(theme));
@@ -950,8 +981,10 @@
     }
   }
 
+  // 5. Инициализация — без анимации, чтобы не мигало
   applyTheme(getPreferredTheme());
 
+  // 6. Клик по кнопке — с анимацией
   if (toggleBtn) {
     toggleBtn.addEventListener('click', () => {
       const isDark = htmlElement.classList.contains('dark-mode');
@@ -959,20 +992,25 @@
     });
   }
 
+  // 7. Реакция на системную тему, если пользователь не выбирал вручную
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-    if (!localStorage.getItem('theme')) {
+    if (!localStorage.getItem(THEME_STORAGE_KEY)) {
       applyTheme(e.matches ? 'dark' : 'light');
     }
   });
+})();
+</script>
 
-  /* Отключаем авто-вращение 3D при reduced motion */
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    customElements.whenDefined('model-viewer').then(() => {
-      document.querySelectorAll('model-viewer').forEach(mv => {
-        mv.removeAttribute('auto-rotate');
-      });
+<!-- Отключаем авто-вращение 3D-моделей при reduced motion -->
+<script>
+(function() {
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  customElements.whenDefined('model-viewer').then(() => {
+    document.querySelectorAll('model-viewer').forEach(mv => {
+      mv.removeAttribute('auto-rotate');
     });
-  }
+  });
 })();
 </script>
 
